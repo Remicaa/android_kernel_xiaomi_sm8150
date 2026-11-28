@@ -6,7 +6,7 @@ kernelsu-objs += feature/sucompat.o
 kernelsu-objs += feature/kernel_umount.o
 kernelsu-objs += feature/sulog.o
 kernelsu-objs += feature/adb_root.o
-kernelsu-objs += feature/selinux_hide.o
+kernelsu-objs += feature/selinux_hide/selinux_hide.o
 kernelsu-objs += feature/shell_su_adb_only.o
 kernelsu-objs += feature/module_blacklist.o
 kernelsu-objs += hook/setuid_hook.o
@@ -71,10 +71,10 @@ ifeq ($(TOP_GIT_EXISTS),0)
 $(info -- Can't find $(REPO_NAME) git repository!)
 $(error You should use $(REPO_NAME) as a git submodule or inline it in your kernel git repository)
 endif
-KSU_LOCAL_VERSION := 4559
+KSU_LOCAL_VERSION := 4577
 KSU_VERSION := $(shell expr 30000 + $(KSU_LOCAL_VERSION) + 700)
 KSU_TAG_NAME := v4.2.0-rc3
-KSU_COMMIT_SHA := 611dbced
+KSU_COMMIT_SHA := 99ff0a27
 KSU_BRANCH_NAME := main
 else
 $(shell cd $(KSU_SRC); [ -f ../.git/shallow ] && $(GIT_BIN) fetch --unshallow)
